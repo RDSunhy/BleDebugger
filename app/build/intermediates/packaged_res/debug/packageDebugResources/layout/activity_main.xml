@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://tools.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- Top Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_header"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/surface"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_info"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_help"
+            android:tint="@color/primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="应用说明文档" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/title_main"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btn_info"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Status Light -->
+        <View
+            android:id="@+id/view_status_light"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/bg_circle_status"
+            android:backgroundTint="@color/text_muted"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Main Scroll Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_header">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <!-- Unified System Diagnostics & Permission Dashboard Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_diagnostics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_warning_card"
+                android:padding="16dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Title & Header -->
+                <TextView
+                    android:id="@+id/tv_diag_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🛠️ 运行环境与权限诊断"
+                    android:textColor="@color/status_discovering"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Vertical list of items -->
+                <LinearLayout
+                    android:id="@+id/layout_diag_items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_diag_title">
+
+                    <!-- Item 1: Bluetooth Switch Warning -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_warn_bluetooth"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_warn_bt_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="● 手机蓝牙处于关闭状态，无法扫描设备"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/btn_fix_bluetooth"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_marginRight="8dp" />
+
+                        <Button
+                            android:id="@+id/btn_fix_bluetooth"
+                            android:layout_width="75dp"
+                            android:layout_height="28dp"
+                            android:backgroundTint="@color/status_discovering"
+                            android:padding="0dp"
+                            android:text="去开启"
+                            android:textColor="@color/background"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:cornerRadius="4dp" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Divider 1 -->
+                    <View
+                        android:id="@+id/div_warn_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider"
+                        android:visibility="gone" />
+
+                    <!-- Item 2: Notification Permission Warning -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_warn_notification"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_warn_notify_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="● 状态栏通知权限未授予，后台维持易停摆"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/btn_fix_notification"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_marginRight="8dp" />
+
+                        <Button
+                            android:id="@+id/btn_fix_notification"
+                            android:layout_width="75dp"
+                            android:layout_height="28dp"
+                            android:backgroundTint="@color/status_discovering"
+                            android:padding="0dp"
+                            android:text="去授权"
+                            android:textColor="@color/background"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:cornerRadius="4dp" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Divider 2 -->
+                    <View
+                        android:id="@+id/div_warn_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider"
+                        android:visibility="gone" />
+
+                    <!-- Item 3: Battery Optimization Warning -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_warn_battery"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_warn_battery_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="● 后台电池策略受限，锁屏易发生断开连接"
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/btn_fix_battery"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_marginRight="8dp" />
+
+                        <Button
+                            android:id="@+id/btn_fix_battery"
+                            android:layout_width="75dp"
+                            android:layout_height="28dp"
+                            android:backgroundTint="@color/status_discovering"
+                            android:padding="0dp"
+                            android:text="无限制"
+                            android:textColor="@color/background"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:cornerRadius="4dp" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Radar Scan Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_scan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_card"
+                android:padding="20dp"
+                app:layout_constraintTop_toBottomOf="@+id/card_diagnostics">
+
+                <TextView
+                    android:id="@+id/tv_scan_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_no_device"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Scan Progress Wheel -->
+                <ProgressBar
+                    android:id="@+id/pb_scanning"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="16dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/primary"
+                    android:visibility="invisible"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_scan_status" />
+
+                <Button
+                    android:id="@+id/btn_scan"
+                    android:layout_width="160dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="20dp"
+                    android:backgroundTint="@color/primary"
+                    android:text="@string/scan_start"
+                    android:textColor="@color/background"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/pb_scanning"
+                    app:cornerRadius="24dp" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Device Filter Box with Candidate Tags -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/card_scan">
+
+                <!-- Input Field container -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layout_input_wrapper"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_input"
+                    android:paddingHorizontal="10dp"
+                    app:layout_constraintEnd_toStartOf="@+id/btn_filter_save"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tv_search_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔍"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <EditText
+                        android:id="@+id/et_filter_name"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@null"
+                        android:hint="输入设备名称过滤列表..."
+                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:singleLine="true"
+                        android:imeOptions="actionSearch"
+                        app:layout_constraintEnd_toStartOf="@+id/btn_filter_clear"
+                        app:layout_constraintStart_toEndOf="@+id/tv_search_icon" />
+
+                    <TextView
+                        android:id="@+id/btn_filter_clear"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="❌"
+                        android:textSize="11sp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Save/Add Search History Tag Button -->
+                <Button
+                    android:id="@+id/btn_filter_save"
+                    android:layout_width="72dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/primary"
+                    android:text="保存"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:padding="0dp"
+                    app:cornerRadius="6dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Candidates / Search History Horizontal Container -->
+                <HorizontalScrollView
+                    android:id="@+id/sv_filter_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:scrollbars="none"
+                    android:overScrollMode="never"
+                    app:layout_constraintTop_toBottomOf="@+id/layout_input_wrapper">
+
+                    <LinearLayout
+                        android:id="@+id/layout_filter_tags"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="4dp" />
+
+                </HorizontalScrollView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Scanned Devices Header -->
+            <TextView
+                android:id="@+id/tv_scanned_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="附近发现的设备"
+                android:textColor="@color/primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/layout_filter" />
+
+            <!-- Container for Scanned Devices / Empty State to prevent UI overlap -->
+            <FrameLayout
+                android:id="@+id/layout_scanned_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/tv_scanned_header">
+
+                <!-- Scanned Devices Recycler -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_scanned_devices"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_ble_device" />
+
+                <!-- Empty State TextView -->
+                <TextView
+                    android:id="@+id/tv_empty_scanned"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:gravity="center"
+                    android:text="暂无搜索结果"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+
+            </FrameLayout>
+
+            <!-- History Header -->
+            <TextView
+                android:id="@+id/tv_history_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/label_history"
+                android:textColor="@color/accent"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/layout_scanned_container" />
+
+            <!-- Container for History / Empty State to prevent UI overlap -->
+            <FrameLayout
+                android:id="@+id/layout_history_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/tv_history_header">
+
+                <!-- History Recycler -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_history" />
+
+                <TextView
+                    android:id="@+id/tv_empty_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:gravity="center"
+                    android:text="@string/history_empty"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

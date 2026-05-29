@@ -1,0 +1,130 @@
+[
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_console.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_console.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_item_ble_device.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_ble_device.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_layout_filter_tag.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/layout_filter_tag.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_activity_device_detail.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_device_detail.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_warning_card.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_warning_card.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_item_gatt_service_child.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_gatt_service_child.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_activity_doc.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_doc.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_activity_splash.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_activity_main.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_item_gatt_service_group.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_gatt_service_group.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_ic_launcher_geek.png.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/ic_launcher_geek.png"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_circle_status.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_circle_status.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/layout_item_history.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_history.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_history_card.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_history_card.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_input.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "top.sunhy.app.bledebugger.app-debug-34:/layout_activity_splash.xml.flat",
+        "source": "top.sunhy.app.bledebugger.app-main-36:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_badge_write.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_badge_write.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/drawable_bg_card.xml.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-debug-34:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/mipmap-xxhdpi/ic_launcher.webp"
+    }
+]

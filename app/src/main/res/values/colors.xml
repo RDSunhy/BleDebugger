@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colors -->
+    <color name="primary">#06B6D4</color>
+    <color name="primary_dark">#0891B2</color>
+    <color name="accent">#8B5CF6</color>
+    
+    <!-- Background & Surface -->
+    <color name="background">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_variant">#334155</color>
+    
+    <!-- Status colors -->
+    <color name="status_connected">#10B981</color>
+    <color name="status_scanning">#3B82F6</color>
+    <color name="status_disconnected">#EF4444</color>
+    <color name="status_discovering">#F59E0B</color>
+    
+    <!-- Text colors -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    
+    <!-- Terminal Console Colors -->
+    <color name="console_bg">#030712</color>
+    <color name="console_tx">#10B981</color>
+    <color name="console_rx">#3B82F6</color>
+    <color name="console_err">#EF4444</color>
+    
+    <!-- Misc -->
+    <color name="border">#475569</color>
+    <color name="divider">#1E293B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

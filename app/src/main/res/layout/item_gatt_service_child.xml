@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:paddingLeft="32dp"
+    android:paddingRight="16dp"
+    android:paddingVertical="10dp">
+
+    <!-- Characteristic Icon -->
+    <TextView
+        android:id="@+id/tv_char_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📝"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_char_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:text="未知特征值"
+        app:layout_constraintEnd_toStartOf="@+id/tv_write_badge"
+        app:layout_constraintStart_toEndOf="@+id/tv_char_icon"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginRight="6dp" />
+
+    <TextView
+        android:id="@+id/tv_char_uuid"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:ellipsize="middle"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        android:text="00002a19-0000-1000-8000-00805f9b34fb"
+        app:layout_constraintEnd_toStartOf="@+id/tv_write_badge"
+        app:layout_constraintStart_toEndOf="@+id/tv_char_icon"
+        app:layout_constraintTop_toBottomOf="@+id/tv_char_name"
+        android:layout_marginRight="6dp" />
+
+    <TextView
+        android:id="@+id/tv_char_properties"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/text_muted"
+        android:textSize="10sp"
+        android:text="属性: READ, WRITE, NOTIFY"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/tv_char_icon"
+        app:layout_constraintTop_toBottomOf="@+id/tv_char_uuid" />
+
+    <!-- Badge indicating write support -->
+    <TextView
+        android:id="@+id/tv_write_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_badge_write"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:textColor="@color/background"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:text="支持写入"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

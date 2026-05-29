@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/item_ble_device.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_ble_device.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/activity_device_detail.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_device_detail.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/layout_filter_tag.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/layout_filter_tag.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/item_history.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_history.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/item_gatt_service_child.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_gatt_service_child.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/activity_doc.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_doc.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/item_gatt_service_group.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/item_gatt_service_group.xml"
+    },
+    {
+        "merged": "top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/activity_splash.xml",
+        "source": "top.sunhy.app.bledebugger.app-main-36:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/activity_main.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-mergeDebugResources-33:/layout/activity_splash.xml",
+        "source": "/Users/sunhy/.gradle/daemon/8.9/top.sunhy.app.bledebugger.app-main-36:/layout/activity_splash.xml"
+    }
+]

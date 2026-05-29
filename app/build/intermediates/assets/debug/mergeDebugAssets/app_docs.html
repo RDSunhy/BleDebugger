@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>蓝牙调试工具 极客说明指南</title>
+    <style>
+        /* 1. 全局极致暗黑科技感重置 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+
+        body {
+            line-height: 1.6;
+            padding: 16px;
+            background-image: radial-gradient(circle at 80% 20%, #1e1b4b 0%, transparent 40%),
+                              radial-gradient(circle at 10% 80%, #064e3b 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* 2. Glassmorphism 悬浮毛玻璃目录 */
+        .nav-card {
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .nav-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #06b6d4;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-link {
+            font-size: 11px;
+            color: #94a3b8;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover, .nav-link:active {
+            color: #090d16;
+            background-color: #06b6d4;
+            border-color: #06b6d4;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* 3. 炫酷主文结构设计 */
+        .doc-header {
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .doc-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: #ffffff;
+            padding: 3px 8px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .doc-title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(to right, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .doc-subtitle {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* 4. 章节卡片化设计 */
+        .section-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2.sec-title {
+            font-size: 16px;
+            color: #06b6d4;
+            border-left: 3px solid #10b981;
+            padding-left: 8px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3.sub-title {
+            font-size: 13.5px;
+            color: #f8fafc;
+            margin: 12px 0 6px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        p {
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        li strong {
+            color: #f8fafc;
+        }
+
+        /* 5. 极客代码与状态标记 */
+        code {
+            font-family: Consolas, monospace;
+            background: #030712;
+            color: #10b981;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .code-block {
+            background: #030712;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            border: none;
+            padding: 0;
+            background: transparent;
+            display: block;
+            white-space: pre;
+            line-height: 1.4;
+        }
+
+        /* 6. 多态徽章样式 */
+        .badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+
+        .badge-tx { background-color: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-rx { background-color: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-warn { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-err { background-color: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* 7. 极致极客自适应表格与滑动舱 (治愈移动端挤压瑕疵) */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            background: rgba(15, 23, 42, 0.55);
+            margin: 14px 0;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            min-width: 460px; /* 强制拉伸最小排版宽度，确保手机横屏/竖屏下均以饱满间距呈现，不发生文字重叠 */
+        }
+
+        th {
+            background-color: rgba(6, 182, 212, 0.12);
+            color: #06b6d4;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1.5px solid rgba(6, 182, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+            line-height: 1.5;
+            vertical-align: top;
+            word-break: break-word; /* 允许单词内部自动换行，杜绝长字段撑破表格 */
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        /* 8. 炫酷警示框 (Callout) */
+        .callout {
+            background: rgba(139, 92, 246, 0.08);
+            border-left: 3px solid #8b5cf6;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 12px;
+            margin: 10px 0;
+        }
+
+        .callout-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin-bottom: 4px;
+        }
+
+        .callout-content {
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶层极客霓虹 Header -->
+    <div class="doc-header">
+        <span class="doc-badge">蓝牙调试工具</span>
+        <h1 class="doc-title">极客调试指南</h1>
+        <div class="doc-subtitle">工业级高可用蓝牙发包与译码核心手册 v1.3</div>
+    </div>
+
+    <!-- Glassmorphism 悬浮目录（锚点跳转） -->
+    <div class="nav-card">
+        <div class="nav-title">📌 快速定位导航</div>
+        <div class="nav-links">
+            <a href="#section-intro" class="nav-link">1. 系统概述</a>
+            <a href="#section-features" class="nav-link">2. 核心功能舱</a>
+            <a href="#section-fallback" class="nav-link">3. 降级重连原理</a>
+            <a href="#section-console" class="nav-link">4. 控制台与状态码</a>
+            <a href="#section-gatt-err" class="nav-link">5. GATT 物理错误字典</a>
+            <a href="#section-splash" class="nav-link">6. 启动美学与动效</a>
+        </div>
+    </div>
+
+    <!-- 第一章：系统简介与三大诊断 -->
+    <div class="section-card" id="section-intro">
+        <h2 class="sec-title">1. 系统概述与运行诊断</h2>
+        <p><strong>蓝牙调试工具</strong> 是一款针对汽车智能模块、两轮车智能仪表以及低功耗物联网外设（BLE）打造的工业级调试工具，致力于实现 100% 的蓝牙链路连接持久度与极低的数据发送时延。</p>
+        <div class="callout">
+            <div class="callout-title">🛠️ 运行环境三大黄金诊断策略</div>
+            <div class="callout-content">
+                为了防止手机系统在息屏或切后台时强行杀死连接，应用在首页集成了自适应诊断功能：
+                <ul>
+                    <li><strong>蓝牙开关状态</strong>：自动检测手机蓝牙状态，引导一键快速开启，确保硬件通道畅通。</li>
+                    <li><strong>通知栏运行权限</strong>：注册 Android 前台维持服务，在状态栏展示实时连接动态，强行提升应用存活级别。</li>
+                    <li><strong>电池策略忽略白名单</strong>：引导用户授权“忽略电池优化限制（无限制）”，彻底斩断系统底层 CPU 深度休眠导致的物理掉线。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二章：功能解密一览 -->
+    <div class="section-card" id="section-features">
+        <h2 class="sec-title">2. 核心功能交互舱</h2>
+        <p>本应用引入了多项专为硬件开发者量身定制的多态控制交互：</p>
+        
+        <h3 class="sub-title">⚙️ 自适应操作舱</h3>
+        <p>页面底部的调试操作卡片会根据您在列表中选中特征值的 <code>properties</code> 属性，实现秒级的自适应几何形变：</p>
+        <ul>
+            <li><strong>纯读特征</strong>：自动隐藏输入框与循环控制，仅展现极客蓝 <code>[ 读取特征 (Read) ]</code> 按钮。</li>
+            <li><strong>纯写特征</strong>：仅展现输入框、发包参数与翠绿 <code>[ 发送数据 (Write) ]</code> 按钮。</li>
+            <li><strong>读写兼备</strong>：两者以 1:1 对称完美横向排列。</li>
+        </ul>
+
+        <h3 class="sub-title">🖥️ Live 三维译码数据监视舱</h3>
+        <p>数据接收舱可同屏对主动读取（Read）或物理推送（Notify/Indicate）的 Byte 码流实施<strong>实时多维解译展示</strong>：</p>
+        <ol>
+            <li><strong>HEX 展示</strong>：直接输出最底层的 16 进制原始码流（如 <code>00C8</code>）。</li>
+            <li><strong>TEXT (ASCII) 展示</strong>：过滤掉低效率控制字符，直观还原传感器状态可见英文字符流。</li>
+            <li><strong>DEC (十进制数) 展示</strong>：<strong>高精度自动计算出十进制正整数值</strong>！支持 Big-Endian (BE, 大端) 与 Little-Endian (LE, 小端) 两种常见的传感器协议对齐表示（如将 <code>00C8</code> 自动翻译为 <code>200</code>），极大缩减进制人工二次换算的痛点。</li>
+        </ol>
+
+        <h3 class="sub-title">🔄 异常断线循环恢复系统</h3>
+        <p>在勾选“循环发送”的状态下，若蓝牙由于物理剧烈晃动或强电磁干扰异常丢失，应用将<strong>绝对保留您的发包意图</strong>；在自动重连建立成功且 CCCD 描述符完成写入后，系统将秒级自动唤醒重发，100% 恢复挂起的任务！</p>
+    </div>
+
+    <!-- 第三章：降级状态机原理 -->
+    <div class="section-card" id="section-fallback">
+        <h2 class="sec-title">3. 底层自适应降级重连原理</h2>
+        <p>这是保障极低配硬件外设 100% 成功咬合的核心高可用机制。</p>
+        
+        <h3 class="sub-title">❓ 为什么优化连接参数会导致设备断连？</h3>
+        <p>在常规连接（方案 A）中，为了获取极速发包带宽，底层会向外设强行发起连接参数更新请求（Connection Parameter Update Request），将射频握手时间缩短至 <code>11.25ms - 15ms</code> 极低时延。</p>
+        <p>然而，市面上很多极低功耗、廉价的 BLE 外设（如部分老芯片或省电固件），其单片机主频较低或射频缓冲区极小，**完全无法承受如此高频的交互**。收到请求后会引发溢出死锁，进而导致外设硬件直接强行切断 Gatt 物理连接。</p>
+        <p>为了保障兼容性，<strong>蓝牙调试工具</strong> 采用了双轨自适应兜底降级方案。</p>
+
+        <h3 class="sub-title">🛡️ 智能三态降级状态机解决方案</h3>
+        <p>我们在 <code>BleManager.kt</code> 中布设了一套<strong>自反馈闭环降级控制器</strong>：</p>
+        
+        <div class="code-block">
+            <code>● 状态 [0] (未尝试)：
+  GATT 初建成功 -> 判定状态为 0，首次发起高优先级请求 (CONNECTION_PRIORITY_HIGH) -> 状态扭转为 [1]。
+
+● 状态 [1] (高优先尝试中)：
+  - 情况 A：握手参数被外设成功接受，保持高带宽高速发包。
+  - 情况 B：外设拒绝或崩溃断链 (status != 0) -> 状态机捕获掉链信号，强行升级状态为 [2]。向 UI 回传降级码 -99 并在 500ms 内原地发起降级连接！
+
+● 状态 [2] (已降级均衡模式)：
+  - 降级连接重新成功建立，由于状态已为 2，底层绝对不再发出高频请求！直接改用默认的常规兼容平衡优先权 (CONNECTION_PRIORITY_BALANCED, 30ms-50ms 握手交互)。连接 100% 成功且极其稳稳当当！</code>
+        </div>
+    </div>
+
+    <!-- 第四章：控制台与状态码 -->
+    <div class="section-card" id="section-console">
+        <h2 class="sec-title">4. 控制台日志高亮与状态码定义</h2>
+        
+        <h3 class="sub-title">🎨 控制台日志颜色分类规范</h3>
+        <!-- 使用 .table-container 保证移动端滑动不拥挤 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%">标签/颜色</th>
+                        <th style="width: 25%">日志类型</th>
+                        <th style="width: 50%">业务场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-tx">TX 翠绿</span></td>
+                        <td>主动发送数据</td>
+                        <td>在进行单次写入或循环写入数据成功时的物理发包流</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-rx">RX 蓝色</span></td>
+                        <td>数据接收与读取</td>
+                        <td>主动读取特征成功，或接收到 Notify / Indicate 上报的数据</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warn">WARN 亮橙</span></td>
+                        <td>警告/统计累计</td>
+                        <td>发生物理降级重连，或者高频相同数据归并累计 (xN) 提示</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-err">ERR 红色</span></td>
+                        <td>操作异常/错误</td>
+                        <td>写入超时、描述符配置失败或蓝牙物理连接非正常崩溃</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="sub-title">⚙️ 核心系统连接状态码</h3>
+        <ul>
+            <li><strong><code>2</code> (STATE_CONNECTED)</strong>：GATT 物理层链路已成功握手建立，开始执行后续缓存刷新及服务树发现。</li>
+            <li><strong><code>0</code> (STATE_DISCONNECTED)</strong>：物理连接彻底断开，系统底层已安全释放 GATT 句柄防止内存泄漏。</li>
+            <li><strong><code>-99</code> (自定义物理降级码)</strong>：状态机拦截到高优先级被拒的崩溃断链，代表系统正在进行自适应降级常规兼容参数原地重连。</li>
+        </ul>
+    </div>
+
+    <!-- 第五章：物理 GATT 报错避坑指南 -->
+    <div class="section-card" id="section-gatt-err">
+        <h2 class="sec-title">5. 底层 GATT 物理常见错误字典</h2>
+        <p>当连接异常丢失时，系统会在控制台打出原始的 GATT Status Error 代码，这是解决硬件固件异常掉线的黄金避坑参考：</p>
+        
+        <!-- 使用 .table-container 保证移动端滑动不拥挤 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%">GATT 错误码</th>
+                        <th style="width: 30%">系统常量 / 物理含义</th>
+                        <th style="width: 50%">发生原因与极客排查指南</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>8</code></td>
+                        <td>GATT_CONN_TIMEOUT<br>(连接超时)</td>
+                        <td>在规定交互周期内（通常 20 秒）外设未能响应 Android 的射频握手。多发于手机与外设距离过远、射频天线老化、或者外设因为电池没电或接收溢出导致协议栈停摆死锁。</td>
+                    </tr>
+                    <tr>
+                        <td><code>19</code></td>
+                        <td>GATT_CONN_TERMINATE_PEER_USER<br>(远端强制掐断)</td>
+                        <td>**外设单片机主动掐断了链路**。多发于外设固件发现电量不足以维持蓝牙、外设主动触发了复位指令，或者外设收到了其无法接受的连接参数请求而主动自保切断连接。</td>
+                    </tr>
+                    <tr>
+                        <td><code>22</code></td>
+                        <td>GATT_CONN_TERMINATE_LOCAL_HOST<br>(本地主机异常断开)</td>
+                        <td>手机系统底层或者 Bluetooth 主机协议栈异常关闭。多发于手机强电磁干扰、射频并发峰值超限导致底层栈崩溃，或者手机的蓝牙守护进程因为功耗异常被强制重启。</td>
+                    </tr>
+                    <tr>
+                        <td><code>133</code></td>
+                        <td>GATT_ERROR<br>(经典通用物理错误)</td>
+                        <td>**Android 蓝牙开发中最经典、也最头疼的“拉黑”机制**。多发于并发进行多次 GATT 物理连接、 discoverServices 过于急迫导致连接被拉黑拒绝，或者外设广播未停止便进行二次咬合。重启手机蓝牙开关可彻底清理该黑名单。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 第六章：启动美学与交互动效 -->
+    <div class="section-card" id="section-splash">
+        <h2 class="sec-title">6. 3D发光金属桌面图标与自检启动舱动效</h2>
+        <p>为了从冷启动的第一瞬间就给您带来无与伦比的极客仪式感，本应用重新定义了入口视觉美学系统：</p>
+        
+        <h3 class="sub-title">🎨 3D 青蓝发光暗黑拉丝金属桌面图标</h3>
+        <p>我们废弃了系统普通的扁平机器人图标，全局映射了高精度的 3D 青蓝雷达悬浮金属桌面图标，其独特的深黑反光材质与青蓝雷达光环完美辉映，从手机桌面开始便彰显您专业级硬件开发者的硬核身份。</p>
+
+        <h3 class="sub-title">⚡ 仿真自检终端冷启动舱 (Splash Screen)</h3>
+        <p>每一次启动时，雷达 Logo 和大标题会以柔和的阻尼弹性缩放淡入。随后，极客终端会进入自动检查进程，带有一个实时高频呼吸闪烁的方块光标（<code>█</code>），以高速打字机动画实时输出硬件自检日志，充满物理沉浸感：</p>
+        <ul>
+            <li><code>>> Initializing Antigravity BLE Core... [OK]</code>（核心就绪）</li>
+            <li><code>>> Scanning local radio interfaces... [ACTIVE]</code>（射频预热）</li>
+            <li><code>>> Injecting adaptive retry state-machine... [READY]</code>（防灾状态机就绪）</li>
+            <li><code>>> Establishing secure telemetry channel... [SECURE]</code>（信道加密）</li>
+            <li><code>>> SYSTEM READY. LAUNCHING CONSOLE...</code>（全面就绪）</li>
+        </ul>
+        <p>诊断流程结束后，系统会以极其柔和的淡入淡出（Fade In/Out）热过渡方式咬合切入主控制台，将传统冷启动的刺眼和割裂感抹除殆尽！</p>
+    </div>
+
+</body>
+</html>

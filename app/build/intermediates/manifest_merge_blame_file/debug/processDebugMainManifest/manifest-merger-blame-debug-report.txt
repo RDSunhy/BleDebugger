@@ -1,0 +1,217 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="top.sunhy.app.bledebugger"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- BLE Permissions -->
+12    <!-- Required for Android 11 (API 30) and below -->
+13    <uses-permission
+13-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:7:5-95
+14        android:name="android.permission.BLUETOOTH"
+14-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:7:22-65
+15        android:maxSdkVersion="30" />
+15-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:7:66-92
+16    <uses-permission
+16-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:8:5-101
+17        android:name="android.permission.BLUETOOTH_ADMIN"
+17-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:8:22-71
+18        android:maxSdkVersion="30" />
+18-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:8:72-98
+19    <!-- Required for Android 12 (API 31) and above -->
+20    <uses-permission
+20-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:10:5-12:32
+21        android:name="android.permission.BLUETOOTH_SCAN"
+21-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:10:22-70
+22        android:usesPermissionFlags="neverForLocation" />
+22-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:11:9-55
+23    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+23-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:13:5-76
+23-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:13:22-73
+24    <!-- Location permission (required for BLE scanning on Android 6.0 to 11) -->
+25    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+25-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:15:5-79
+25-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:15:22-76
+26
+27    <!-- Background Execution & WakeLock Permissions -->
+28    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+28-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:18:5-77
+28-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:18:22-74
+29    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+29-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:19:5-94
+29-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:19:22-91
+30    <uses-permission android:name="android.permission.WAKE_LOCK" />
+30-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:20:5-68
+30-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:20:22-65
+31    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+31-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:21:5-77
+31-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:21:22-74
+32    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+32-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:22:5-95
+32-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:22:22-92
+33
+34    <!-- Declare that the app requires BLE -->
+35    <uses-feature
+35-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:25:5-90
+36        android:name="android.hardware.bluetooth_le"
+36-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:25:19-63
+37        android:required="true" />
+37-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:25:64-87
+38
+39    <permission
+39-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:22:5-24:47
+40        android:name="top.sunhy.app.bledebugger.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+40-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:23:9-81
+41        android:protectionLevel="signature" />
+41-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:24:9-44
+42
+43    <uses-permission android:name="top.sunhy.app.bledebugger.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+43-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:26:5-97
+43-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:26:22-94
+44
+45    <application
+45-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:27:5-67:19
+46        android:allowBackup="true"
+46-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:28:9-35
+47        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+47-->[androidx.core:core:1.13.0] /Users/sunhy/.gradle/caches/8.9/transforms/487a6b474646fc865369ac9321eb47a2/transformed/core-1.13.0/AndroidManifest.xml:28:18-86
+48        android:debuggable="true"
+49        android:extractNativeLibs="false"
+50        android:icon="@drawable/ic_launcher_geek"
+50-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:29:9-50
+51        android:label="@string/app_name"
+51-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:30:9-41
+52        android:roundIcon="@drawable/ic_launcher_geek"
+52-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:31:9-55
+53        android:supportsRtl="true"
+53-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:32:9-35
+54        android:theme="@style/Theme.BleDebugger" >
+54-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:33:9-49
+55        <activity
+55-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:35:9-43:20
+56            android:name="top.sunhy.app.bledebugger.SplashActivity"
+56-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:36:13-43
+57            android:exported="true"
+57-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:37:13-36
+58            android:theme="@style/Theme.BleDebugger" >
+58-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:38:13-53
+59            <intent-filter>
+59-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:39:13-42:29
+60                <action android:name="android.intent.action.MAIN" />
+60-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:40:17-69
+60-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:40:25-66
+61
+62                <category android:name="android.intent.category.LAUNCHER" />
+62-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:41:17-77
+62-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:41:27-74
+63            </intent-filter>
+64        </activity>
+65        <activity
+65-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:45:9-47:40
+66            android:name="top.sunhy.app.bledebugger.MainActivity"
+66-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:46:13-41
+67            android:exported="false" />
+67-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:47:13-37
+68        <activity
+68-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:49:9-53:58
+69            android:name="top.sunhy.app.bledebugger.DeviceDetailActivity"
+69-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:50:13-49
+70            android:exported="false"
+70-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:51:13-37
+71            android:parentActivityName="top.sunhy.app.bledebugger.MainActivity"
+71-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:52:13-55
+72            android:windowSoftInputMode="adjustResize" />
+72-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:53:13-55
+73        <activity
+73-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:55:9-58:58
+74            android:name="top.sunhy.app.bledebugger.DocActivity"
+74-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:56:13-40
+75            android:exported="false"
+75-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:57:13-37
+76            android:parentActivityName="top.sunhy.app.bledebugger.MainActivity" />
+76-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:58:13-55
+77
+78        <!-- Foreground Service for background Bluetooth connection maintenance -->
+79        <service
+79-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:61:9-65:63
+80            android:name="top.sunhy.app.bledebugger.BleForegroundService"
+80-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:62:13-49
+81            android:enabled="true"
+81-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:63:13-35
+82            android:exported="false"
+82-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:64:13-37
+83            android:foregroundServiceType="connectedDevice" />
+83-->/Users/sunhy/projects/android/BleDebugger/app/src/main/AndroidManifest.xml:65:13-60
+84
+85        <provider
+85-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+86            android:name="androidx.startup.InitializationProvider"
+86-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+87            android:authorities="top.sunhy.app.bledebugger.androidx-startup"
+87-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+88            android:exported="false" >
+88-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+89            <meta-data
+89-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+90                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+90-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+91                android:value="androidx.startup" />
+91-->[androidx.emoji2:emoji2:1.3.0] /Users/sunhy/.gradle/caches/8.9/transforms/d82b9bb76500aab9a656e4973079dab8/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+92            <meta-data
+92-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/sunhy/.gradle/caches/8.9/transforms/1ed89bd31e9fee54cf25166ca434d000/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+93                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+93-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/sunhy/.gradle/caches/8.9/transforms/1ed89bd31e9fee54cf25166ca434d000/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+94                android:value="androidx.startup" />
+94-->[androidx.lifecycle:lifecycle-process:2.6.2] /Users/sunhy/.gradle/caches/8.9/transforms/1ed89bd31e9fee54cf25166ca434d000/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+95            <meta-data
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+96                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+97                android:value="androidx.startup" />
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+98        </provider>
+99
+100        <receiver
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+101            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+101-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+102            android:directBootAware="false"
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+103            android:enabled="true"
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+104            android:exported="true"
+104-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+105            android:permission="android.permission.DUMP" >
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+106            <intent-filter>
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+107                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+107-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+107-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+108            </intent-filter>
+109            <intent-filter>
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+110                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+110-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+111            </intent-filter>
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+113                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+114            </intent-filter>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+116                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+116-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+116-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/sunhy/.gradle/caches/8.9/transforms/25d4ecac7ff3edc78a7b6aeb992bfe2a/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+117            </intent-filter>
+118        </receiver>
+119    </application>
+120
+121</manifest>
